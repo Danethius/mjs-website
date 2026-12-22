@@ -207,3 +207,11 @@ a { color: var(--ice); text-underline-offset: 0.2em; }
 @media (max-width: 440px) {
   .facts div { grid-template-columns: 1fr; gap: 0; }
 }
+.glance {
+  padding: 1.8rem;
+  background: var(--panel);
+  border-top: 4px solid var(--ice);
+}
+.glance h2 { font-size: 1.4rem; margin-bottom: 0.6rem; }
+.glance .facts div { grid-template-columns: 6.5rem 1fr; }
+.glance .facts div:last-child { border-bottom: 0; padding-bottom: 0; }
