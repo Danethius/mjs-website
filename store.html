@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store | McCarthy Joseph Solutions</title>
+  <meta name="description" content="Products currently listed by McCarthy Joseph Solutions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">McCarthy Joseph Solutions</a>
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="store.html" aria-current="page">Store</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap page-head">
+      <h1>Store</h1>
+      <p class="lead">Products are listed here for limited periods to support specific contracts.</p>
+    </div>
+
+    <section class="section">
+      <div class="wrap">
+        <div id="empty">
+          <h2>No products are listed right now</h2>
+          <p>Looking for something specific? Tell us the item, the quantity and when you need it.</p>
+          <a class="button" href="contact.html">Contact us</a>
+        </div>
+        <div id="products" class="products"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p>© 2026 McCarthy Joseph Solutions, Royal Oak, Michigan</p></div>
+  </footer>
+
+  <script>
+    // Add products between the [ ] brackets. Dates are YYYY-MM-DD.
+    // Example (remove the // marks to use it):
+    const products = [
+      // {
+      //   name: "Product name",
+      //   details: "Short description, part number, pack size",
+      //   price: "$00.00 each",
+      //   starts: "2027-01-15",
+      //   ends: "2027-02-15"
+      // },
+    ];
+
+    const now = new Date();
+    const live = products.filter(p =>
+      now >= new Date(p.starts + "T00:00:00") &&
+      now <= new Date(p.ends + "T23:59:59")
+    );
+
+    document.getElementById("empty").hidden = live.length > 0;
+
+    for (const p of live) {
+      const card = document.createElement("article");
+      card.className = "product";
+
+      const add = (tag, text) => {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        card.append(el);
+        return el;
+      };
+
+      const endDate = new Date(p.ends + "T00:00:00").toLocaleDateString("en-US", {
+        month: "long", day: "numeric", year: "numeric"
+      });
+
+      add("h2", p.name);
+      add("p", p.details);
+      add("p", p.price);
+      add("p", "Available through " + endDate);
+      add("a", "Ask about this product").href =
+        "mailto:info@mccarthyjosephsolutions.com?subject=" + encodeURIComponent(p.name);
+
+      document.getElementById("products").append(card);
+    }
+  </script>
+</body>
+</html>
